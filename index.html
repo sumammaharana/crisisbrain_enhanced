@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisBrain – AI Powered Emergency Response & Resource Allocation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #4f46e5;
+            --primary-purple: #a855f7;
+            --primary-pink: #ec4899;
+            --cyan: #06b6d4;
+            --teal: #14b8a6;
+            --orange: #f97316;
+            --red: #ef4444;
+            --yellow: #eab308;
+            --green: #22c55e;
+            --bg-light: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #4f46e5, #a855f7);
+            border-radius: 10px;
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(90deg, rgba(79, 70, 229, 0.95), rgba(168, 85, 247, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #06b6d4, #ec4899);
+            color: white;
+        }
+
+        .nav-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(168, 85, 247, 0.9));
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(240, 147, 251, 0.3), transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #ec4899);
+            color: white;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #06b6d4, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #4f46e5, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            transform: rotate(90deg);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--bg-light);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: white;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* AI Processing View */
+        .ai-processing {
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        .processing-spinner {
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(79, 70, 229, 0.2);
+            border-top-color: var(--primary-blue);
+            border-right-color: var(--primary-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .processing-text {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .processing-subtext {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* AI Results */
+        .ai-results {
+            margin-top: 30px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f0f9ff, #f5f3ff);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .urgency-score {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .priority-high {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #dc2626;
+            border: 2px solid #fca5a5;
+        }
+
+        .priority-medium {
+            background: linear-gradient(135deg, #fef3c7, #fed7aa);
+            color: #b45309;
+            border: 2px solid #fdba74;
+        }
+
+        .priority-low {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #166534;
+            border: 2px solid #86efac;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(240, 249, 255, 0.95));
+            min-height: 100vh;
+            padding: 80px 20px 40px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #4f46e5, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Filter Buttons */
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--text-light);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Request Cards */
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: slideInUp 0.5s ease;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .request-id {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .request-info {
+            margin-bottom: 15px;
+        }
+
+        .request-type {
+            font-size: 14px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .request-location {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .request-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            padding: 8px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            color: var(--text-dark);
+        }
+
+        .meta-label {
+            color: var(--text-light);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Resource Matching Section */
+        .resource-section {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(240, 249, 255, 0.95));
+            min-height: 100vh;
+            padding: 80px 20px 40px;
+        }
+
+        .resource-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 0.5s ease;
+        }
+
+        .volunteer-profile {
+            text-align: center;
+        }
+
+        .volunteer-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+        }
+
+        .volunteer-name {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .volunteer-role {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .volunteer-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .stat-item {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .stat-name {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Tracking Section */
+        .tracking-section {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(240, 249, 255, 0.95));
+            min-height: 100vh;
+            padding: 80px 20px 40px;
+        }
+
+        .tracking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tracking-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.5s ease;
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .tracking-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 25px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: var(--bg-light);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary-blue);
+            margin-right: 20px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.1);
+        }
+
+        .timeline-dot.completed {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .timeline-content {
+            padding-top: 2px;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .timeline-time {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Volunteer View */
+        .volunteer-section {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(240, 249, 255, 0.95));
+            min-height: 100vh;
+            padding: 80px 20px 40px;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.5s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .task-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .task-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .task-badge.pending {
+            background: linear-gradient(135deg, #fef3c7, #fed7aa);
+            color: #b45309;
+        }
+
+        .task-badge.accepted {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #166534;
+        }
+
+        .task-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .task-detail {
+            font-size: 13px;
+        }
+
+        .task-detail-label {
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+            margin-bottom: 5px;
+        }
+
+        .task-detail-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-sm {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, var(--green), #16a34a);
+            color: white;
+        }
+
+        .btn-accept:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-reject {
+            background: white;
+            color: var(--text-dark);
+            border: 2px solid var(--red);
+        }
+
+        .btn-reject:hover {
+            background: var(--red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            animation: slideInUp 0.3s ease;
+            max-width: 400px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .notification.success {
+            border-left-color: var(--green);
+        }
+
+        .notification.error {
+            border-left-color: var(--red);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .requests-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-group {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .nav-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 60px 16px;
+            }
+
+            .modal-content {
+                padding: 24px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                CrisisBrain
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn secondary" onclick="switchView('hero')">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="nav-btn secondary" onclick="switchView('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </button>
+                <button class="nav-btn primary" onclick="openEmergencyForm()">
+                    <i class="fas fa-exclamation-circle"></i> Report
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Right Help. Right Time. Saves Lives.</h1>
+            <p>AI-powered emergency response system designed to allocate resources efficiently and save lives.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openEmergencyForm()">
+                    <i class="fas fa-phone-alt"></i> Report Emergency
+                </button>
+                <button class="btn btn-secondary" onclick="switchView('volunteer')">
+                    <i class="fas fa-hands-helping"></i> Volunteer Now
+                </button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="stat-number" data-target="847">0</div>
+                    <div class="stat-label">Active Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-people-carry"></i></div>
+                    <div class="stat-number" data-target="523">0</div>
+                    <div class="stat-label">Volunteers Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number" data-target="4.2">0</div>
+                    <div class="stat-label">Avg. Response (min)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Emergency Dashboard</h2>
+            
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="filterRequests('all')">All</button>
+                <button class="filter-btn" onclick="filterRequests('high')">High Priority</button>
+                <button class="filter-btn" onclick="filterRequests('medium')">Medium Priority</button>
+                <button class="filter-btn" onclick="filterRequests('low')">Low Priority</button>
+            </div>
+
+            <div class="requests-grid" id="requestsGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Matching Section -->
+    <section id="resource" class="resource-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Resource Matching</h2>
+            
+            <div class="resource-container">
+                <div class="resource-card">
+                    <h3 style="margin-bottom: 30px; font-size: 20px;">Emergency Request</h3>
+                    <div id="currentRequest">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="volunteer-profile">
+                        <div class="volunteer-avatar">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <div class="volunteer-name" id="volunteerName">Sarah Johnson</div>
+                        <div class="volunteer-role">Emergency Response Coordinator</div>
+                        
+                        <div class="volunteer-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">4.9/5</div>
+                                <div class="stat-name">Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">127</div>
+                                <div class="stat-name">Missions</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="volunteerDistance">2.5 km</div>
+                                <div class="stat-name">Distance</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">Available</div>
+                                <div class="stat-name">Status</div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="assignResource()" style="width: 100%;">
+                            <i class="fas fa-check-circle"></i> Assign Resource
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section id="tracking" class="tracking-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Live Tracking</h2>
+            
+            <div class="tracking-container">
+                <div class="tracking-card">
+                    <div class="tracking-header">
+                        <div>
+                            <h3 style="margin-bottom: 8px;">Request #EC-2024-001</h3>
+                            <div class="tracking-status">
+                                <div class="status-indicator"></div>
+                                <span id="currentStatus">On the way</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">ETA</div>
+                            <div style="font-size: 20px; font-weight: 700;" id="currentETA">8 minutes</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot completed"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Request Received</div>
+                                <div class="timeline-time">2:34 PM</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot completed"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">AI Analysis Completed</div>
+                                <div class="timeline-time">2:35 PM - Urgency Score: 89/100</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot completed"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Resource Assigned</div>
+                                <div class="timeline-time">2:36 PM - Sarah Johnson</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot completed"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">En Route</div>
+                                <div class="timeline-time">2:38 PM - 3.5 km away</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Arrival</div>
+                                <div class="timeline-time">Estimated 2:46 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer View Section -->
+    <section id="volunteer" class="volunteer-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">My Assigned Tasks</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto;" id="tasksContainer">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Form Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-circle"></i> Report Emergency</h2>
+                <button class="close-btn" onclick="closeEmergencyForm()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="formContainer">
+                <form id="emergencyForm" onsubmit="submitEmergency(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="Your contact number">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" required placeholder="Where is the emergency? (Address/coordinates)">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">Emergency Type</label>
+                            <select id="type" required>
+                                <option value="">Select Type</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Food">Food Shortage</option>
+                                <option value="Shelter">Shelter Needed</option>
+                                <option value="Rescue">Rescue</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="severity">Severity Level</label>
+                            <select id="severity" required>
+                                <option value="">Select Severity</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" required placeholder="Describe the emergency situation in detail..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                        <i class="fas fa-paper-plane"></i> Submit Emergency Report
+                    </button>
+                </form>
+            </div>
+
+            <div id="processingContainer" style="display: none;">
+                <div class="ai-processing">
+                    <div class="processing-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="processing-text">Analyzing request using AI…</div>
+                    <div class="processing-subtext">Powered by Google Gemini AI</div>
+                </div>
+            </div>
+
+            <div id="resultsContainer" style="display: none;">
+                <div class="ai-results">
+                    <h3 style="margin-bottom: 25px; text-align: center;">AI Analysis Results</h3>
+                    
+                    <div class="result-card">
+                        <div class="result-label">Urgency Score</div>
+                        <div class="urgency-score" id="urgencyScore">0</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Priority Level</div>
+                        <div style="display: flex; justify-content: center; margin-top: 10px;">
+                            <span class="priority-badge" id="priorityBadge">Low</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Recommendation</div>
+                        <p id="recommendation" style="font-size: 14px; color: var(--text-dark); margin-top: 10px;"></p>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 25px; padding: 14px;" onclick="completeEmergency()">
+                        <i class="fas fa-check"></i> Proceed to Resource Matching
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock Data
+        const mockRequests = [
+            {
+                id: 'EC-2024-001',
+                type: 'Medical',
+                location: '123 Main St',
+                priority: 'high',
+                status: 'In Progress',
+                urgency: 89,
+                description: 'Severe injury requiring immediate attention'
+            },
+            {
+                id: 'EC-2024-002',
+                type: 'Food',
+                location: '456 Oak Ave',
+                priority: 'medium',
+                status: 'Assigned',
+                urgency: 65,
+                description: 'Food shortage in residential area'
+            },
+            {
+                id: 'EC-2024-003',
+                type: 'Shelter',
+                location: '789 Pine Rd',
+                priority: 'high',
+                status: 'Pending',
+                urgency: 78,
+                description: 'Displaced families need temporary shelter'
+            },
+            {
+                id: 'EC-2024-004',
+                type: 'Rescue',
+                location: '321 Elm St',
+                priority: 'medium',
+                status: 'In Progress',
+                urgency: 72,
+                description: 'Person trapped in collapsed structure'
+            },
+            {
+                id: 'EC-2024-005',
+                type: 'Medical',
+                location: '654 Maple Dr',
+                priority: 'low',
+                status: 'Completed',
+                urgency: 42,
+                description: 'Minor injuries treatment'
+            },
+            {
+                id: 'EC-2024-006',
+                type: 'Other',
+                location: '987 Cedar Ln',
+                priority: 'low',
+                status: 'Assigned',
+                urgency: 35,
+                description: 'Assistance with evacuation'
+            }
+        ];
+
+        const volunteers = [
+            { name: 'Sarah Johnson', role: 'Emergency Response Coordinator', rating: 4.9, missions: 127, distance: '2.5 km' },
+            { name: 'Michael Chen', role: 'Medical Specialist', rating: 4.8, missions: 95, distance: '3.1 km' },
+            { name: 'Emma Rodriguez', role: 'Rescue Specialist', rating: 4.7, missions: 112, distance: '1.8 km' }
+        ];
+
+        const mockTasks = [
+            {
+                id: 'TASK-001',
+                title: 'Medical Emergency Response',
+                type: 'Medical',
+                location: '123 Main St',
+                priority: 'High',
+                status: 'pending',
+                eta: '8 minutes',
+                description: 'Assist with severe injury case'
+            },
+            {
+                id: 'TASK-002',
+                title: 'Shelter Coordination',
+                type: 'Shelter',
+                location: '789 Pine Rd',
+                priority: 'High',
+                status: 'accepted',
+                eta: '15 minutes',
+                description: 'Help organize temporary shelter facility'
+            },
+            {
+                id: 'TASK-003',
+                title: 'Food Distribution',
+                type: 'Food',
+                location: '456 Oak Ave',
+                priority: 'Medium',
+                status: 'accepted',
+                eta: '20 minutes',
+                description: 'Distribute food supplies to residents'
+            }
+        ];
+
+        // State Management
+        let currentFilter = 'all';
+        let currentRequestData = null;
+
+        // Animation Counter
+        function animateCounter(element, target) {
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Initialize counters on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('[data-target]').forEach(element => {
+                const target = parseFloat(element.dataset.target);
+                animateCounter(element, target);
+            });
+        });
+
+        // Switch Views
+        function switchView(viewId) {
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const targetSection = document.getElementById(viewId);
+            if (targetSection) {
+                targetSection.style.display = 'flex';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Emergency Form Modal
+        function openEmergencyForm() {
+            document.getElementById('emergencyModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEmergencyForm() {
+            document.getElementById('emergencyModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetFormState();
+        }
+
+        function resetFormState() {
+            document.getElementById('emergencyForm').reset();
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('processingContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'none';
+        }
+
+        // Submit Emergency
+        function submitEmergency(event) {
+            event.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                location: document.getElementById('location').value,
+                type: document.getElementById('type').value,
+                severity: document.getElementById('severity').value,
+                description: document.getElementById('description').value
+            };
+
+            currentRequestData = formData;
+
+            // Show processing
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('processingContainer').style.display = 'block';
+
+            // Simulate AI processing
+            setTimeout(() => {
+                displayAIResults(formData);
+            }, 2000);
+        }
+
+        // AI Results
+        function displayAIResults(data) {
+            const severityMap = { 'Low': 30, 'Medium': 65, 'High': 85 };
+            const typeMap = { 'Medical': 20, 'Rescue': 15, 'Food': -10, 'Shelter': -5, 'Other': 0 };
+            
+            let baseScore = severityMap[data.severity] || 50;
+            let urgencyScore = Math.min(100, Math.max(0, baseScore + (typeMap[data.type] || 0) + Math.random() * 15));
+            urgencyScore = Math.round(urgencyScore);
+
+            let priority, priorityClass, recommendation;
+
+            if (urgencyScore >= 75) {
+                priority = 'High';
+                priorityClass = 'priority-high';
+                recommendation = 'CRITICAL: Immediate response required. All available resources are being mobilized to handle this emergency.';
+            } else if (urgencyScore >= 50) {
+                priority = 'Medium';
+                priorityClass = 'priority-medium';
+                recommendation = 'IMPORTANT: Priority assignment needed. Suitable resources are being identified based on availability.';
+            } else {
+                priority = 'Low';
+                priorityClass = 'priority-low';
+                recommendation = 'ROUTINE: Will be scheduled for response. Resources available for standard handling procedures.';
+            }
+
+            document.getElementById('urgencyScore').textContent = urgencyScore;
+            const badge = document.getElementById('priorityBadge');
+            badge.textContent = priority;
+            badge.className = 'priority-badge ' + priorityClass;
+            document.getElementById('recommendation').textContent = recommendation;
+
+            document.getElementById('processingContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+
+            showNotification(`Emergency Report #${Math.floor(Math.random() * 10000)} Created`, 'success');
+        }
+
+        function completeEmergency() {
+            closeEmergencyForm();
+            switchView('resource');
+            
+            // Populate current request in resource view
+            const requestInfo = `
+                <div style="text-align: left;">
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Type</div>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--text-dark);">${currentRequestData.type}</div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Location</div>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--text-dark);">${currentRequestData.location}</div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Severity</div>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--text-dark);">${currentRequestData.severity}</div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Description</div>
+                        <div style="font-size: 14px; color: var(--text-dark); line-height: 1.6;">${currentRequestData.description}</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('currentRequest').innerHTML = requestInfo;
+        }
+
+        // Dashboard
+        function renderRequests(filter) {
+            const container = document.getElementById('requestsGrid');
+            let filtered = mockRequests;
+
+            if (filter !== 'all') {
+                filtered = mockRequests.filter(r => r.priority === filter);
+            }
+
+            container.innerHTML = filtered.map(request => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div class="request-id">${request.id}</div>
+                        <span class="priority-badge priority-${request.priority}">${request.priority}</span>
+                    </div>
+                    <div class="request-info">
+                        <div class="request-type">${request.type}</div>
+                        <div class="request-location">${request.location}</div>
+                    </div>
+                    <div class="request-meta">
+                        <div class="meta-item">
+                            <div class="meta-label">Status</div>
+                            <div style="color: var(--text-dark); font-weight: 600;">${request.status}</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Urgency</div>
+                            <div style="color: var(--text-dark); font-weight: 600;">${request.urgency}/100</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-light); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bg-light);">${request.description}</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px; padding: 10px;" onclick="viewRequest('${request.id}')">
+                        <i class="fas fa-arrow-right"></i> View Details
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterRequests(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderRequests(filter);
+        }
+
+        function viewRequest(requestId) {
+            const request = mockRequests.find(r => r.id === requestId);
+            if (request) {
+                switchView('resource');
+                const requestInfo = `
+                    <div style="text-align: left;">
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">ID</div>
+                            <div style="font-size: 18px; font-weight: 700; color: var(--text-dark);">${request.id}</div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Type</div>
+                            <div style="font-size: 18px; font-weight: 700; color: var(--text-dark);">${request.type}</div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Location</div>
+                            <div style="font-size: 18px; font-weight: 700; color: var(--text-dark);">${request.location}</div>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Description</div>
+                            <div style="font-size: 14px; color: var(--text-dark); line-height: 1.6;">${request.description}</div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('currentRequest').innerHTML = requestInfo;
+            }
+        }
+
+        // Resource Matching
+        function assignResource() {
+            const volunteer = volunteers[Math.floor(Math.random() * volunteers.length)];
+            showNotification(`Resource assigned: ${volunteer.name}`, 'success');
+            switchView('tracking');
+        }
+
+        // Volunteer Tasks
+        function renderVolunteerTasks() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = mockTasks.map(task => `
+                <div class="task-card">
+                    <div class="task-header">
+                        <div>
+                            <div class="task-title">${task.title}</div>
+                            <div style="font-size: 13px; color: var(--text-light); margin-top: 5px;">${task.id}</div>
+                        </div>
+                        <span class="task-badge ${task.status}">${task.status === 'pending' ? 'Pending' : 'Accepted'}</span>
+                    </div>
+                    <div class="task-details">
+                        <div class="task-detail">
+                            <div class="task-detail-label">Type</div>
+                            <div class="task-detail-value">${task.type}</div>
+                        </div>
+                        <div class="task-detail">
+                            <div class="task-detail-label">Location</div>
+                            <div class="task-detail-value">${task.location}</div>
+                        </div>
+                        <div class="task-detail">
+                            <div class="task-detail-label">Priority</div>
+                            <div class="task-detail-value">${task.priority}</div>
+                        </div>
+                        <div class="task-detail">
+                            <div class="task-detail-label">ETA</div>
+                            <div class="task-detail-value">${task.eta}</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-light); margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--bg-light);">${task.description}</p>
+                    <div class="task-actions">
+                        ${task.status === 'pending' ? `
+                            <button class="btn-sm btn-accept" onclick="acceptTask('${task.id}')">
+                                <i class="fas fa-check"></i> Accept
+                            </button>
+                            <button class="btn-sm btn-reject" onclick="rejectTask('${task.id}')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        ` : `
+                            <button class="btn-sm btn-accept" style="background: var(--green); color: white;">
+                                <i class="fas fa-check-double"></i> In Progress
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function acceptTask(taskId) {
+            const task = mockTasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = 'accepted';
+                renderVolunteerTasks();
+                showNotification(`Task ${taskId} accepted!`, 'success');
+            }
+        }
+
+        function rejectTask(taskId) {
+            const task = mockTasks.find(t => t.id === taskId);
+            if (task) {
+                mockTasks.splice(mockTasks.indexOf(task), 1);
+                renderVolunteerTasks();
+                showNotification(`Task ${taskId} rejected!`, 'success');
+            }
+        }
+
+        // Notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span style="margin-left: 10px;">${message}</span>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            renderRequests('all');
+            renderVolunteerTasks();
+        });
+
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('emergencyModal');
+            if (e.target === modal) {
+                closeEmergencyForm();
+            }
+        });
+    </script>
+</body>
+</html>
